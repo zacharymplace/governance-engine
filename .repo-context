@@ -1,0 +1,5 @@
+PROJECT=governance-engine
+WORKSTATION_ROLE=CONTROL
+CANONICAL_REMOTE=git@github.com:zacharymplace/governance-engine.git
+PRIMARY_MACHINE=MacBook
+PRIMARY_RUNTIME=node
