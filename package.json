@@ -5,5 +5,9 @@
   "main": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts"
+  },
+  "scripts": {
+    "healthcheck": "bash scripts/healthcheck.sh",
+    "bootstrap": "bash scripts/bootstrap.sh"
   }
 }
