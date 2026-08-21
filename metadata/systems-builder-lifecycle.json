@@ -1,0 +1,55 @@
+{
+  "schema_version": "systems-builder-lifecycle-v1",
+  "system_id": "governance-engine",
+  "display_name": "Governance Engine",
+  "phase": "operate",
+  "condition": "held",
+  "source": {
+    "repository": "zacharymplace/governance-engine",
+    "path": ".",
+    "branch": "main",
+    "commit": "86c9c61"
+  },
+  "evidence": [
+    {
+      "kind": "validation",
+      "reference": "npm run healthcheck",
+      "result": "pass"
+    },
+    {
+      "kind": "repository-context",
+      "reference": ".repo-context",
+      "result": "pass"
+    },
+    {
+      "kind": "public-api",
+      "reference": "src/index.ts",
+      "result": "pass"
+    },
+    {
+      "kind": "continuous-integration",
+      "reference": ".github/workflows/ci.yml",
+      "result": "pass"
+    }
+  ],
+  "last_verified_at": "2026-08-21T19:05:52Z",
+  "next_action": {
+    "description": "Hold Governance Engine as the validated shared governance and pressure-evaluation kernel. Resume development only when a consuming system establishes a concrete new governance state, pressure model, policy behavior, or integration requirement.",
+    "command": "npm run healthcheck"
+  },
+  "blockers": [
+    "No current bounded implementation objective is open.",
+    "New governance abstractions should be added only when a consuming system demonstrates a concrete requirement."
+  ],
+  "capabilities": [
+    "governance-state-evaluation",
+    "portfolio-pressure-evaluation",
+    "card-governance-state",
+    "temporal-weighting",
+    "policy-mode-recommendation",
+    "governance-simulation",
+    "portfolio-pressure-simulation",
+    "integrated-governance-simulation",
+    "shared-governance-types"
+  ]
+}
