@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-02T22:59:06.517Z",
+  "files": [
+    "dist/atlas/graph.dot",
+    "dist/atlas/graph.md",
+    "dist/atlas/index.json",
+    "dist/atlas/reason.json",
+    "dist/atlas/reason.md",
+    "dist/atlas/relationships.json",
+    "dist/atlas/relationships.md",
+    "dist/atlas/repos.json",
+    "dist/atlas/status.json",
+    "dist/atlas/timeline.json"
+  ]
+}

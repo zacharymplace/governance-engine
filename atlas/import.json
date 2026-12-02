@@ -1,0 +1,15 @@
+{
+  "imported_at": "2026-12-02T22:59:09.417Z",
+  "atlas_root": "/Users/zplace/dev/atlas",
+  "files": [
+    "atlas/index.json",
+    "atlas/status.json",
+    "atlas/repos.json",
+    "atlas/timeline.json",
+    "atlas/relationships.json",
+    "atlas/relationships.md",
+    "atlas/reason.json",
+    "atlas/reason.md",
+    "atlas/manifest.json"
+  ]
+}
