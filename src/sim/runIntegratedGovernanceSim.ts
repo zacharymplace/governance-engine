@@ -1,5 +1,5 @@
-import { evaluateGovernance } from "../governance/evaluateGovernance.js";
-import { evaluatePortfolioPressure } from "../governance/evaluatePortfolioPressure.js";
+import { evaluateGovernance } from "../evaluateGovernance.ts";
+import { evaluatePortfolioPressure } from "../evaluatePortfolioPressure.ts";
 
 const rank = { normal: 0, cautious: 1, guarded: 2, blocked: 3 } as const;
 

@@ -21,10 +21,10 @@ const atlasBranch = atlasStatus.repo_health?.branch ?? "unknown";
 const engineHead = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
 const now = new Date().toISOString();
 
-// Live reading at confirmation time - not fixture data. This repo has no test suite
-// (its simulations do not currently run: they import ../governance/*, which no longer
-// exists), so the only executable check is the structural healthcheck. Throws, and no
-// claim is written, if it fails. The claim says "structural", not "governance verified".
+// Live reading at confirmation time - not fixture data. Two checks, both run for real:
+// the structural healthcheck, and the three governance simulations (npm run sim), whose
+// scenarios assert expected governance states and policy modes. Either failing throws, so
+// no claim is written: a failing engine has nothing verified to confirm.
 const healthOutput = execFileSync("bash", ["scripts/healthcheck.sh"], { encoding: "utf8" });
 if (!/Governance engine structural check OK\./.test(healthOutput)) {
   throw new Error("Governance Engine healthcheck did not report OK; not writing a claim.");
@@ -33,6 +33,13 @@ const sourceFiles = healthOutput
   .split("## Source inventory")[1]
   .split("\n")
   .filter((line) => line.startsWith("src/")).length;
+
+const simOutput = execFileSync("npm", ["run", "-s", "sim"], { encoding: "utf8" });
+const simPass = (simOutput.match(/PASS: true/g) ?? []).length;
+const simFail = (simOutput.match(/PASS: false/g) ?? []).length;
+if (simFail > 0 || simPass === 0) {
+  throw new Error(`Governance simulations: ${simPass} passing, ${simFail} failing; not writing a claim.`);
+}
 
 // The repo's own declared state, quoted as declared rather than judged.
 const lifecycle = JSON.parse(fs.readFileSync(lifecyclePath, "utf8"));
@@ -50,7 +57,7 @@ if (fs.existsSync(claimFile)) {
 const claim = {
   id: "claim_governance_engine_import_confirmed",
   title: "Governance Engine confirmed Atlas import",
-  claim: `Governance Engine imported Atlas's export (generated ${atlasStatus.generated_at}, atlas@${atlasBranch}@${atlasHead}) and verified it at governance-engine@${engineHead} on ${now}. Live structural healthcheck at confirmation time: OK, ${sourceFiles} source files (structural only; the repo has no test suite). Declared lifecycle: phase ${lifecycle.phase}, condition ${lifecycle.condition}.`,
+  claim: `Governance Engine imported Atlas's export (generated ${atlasStatus.generated_at}, atlas@${atlasBranch}@${atlasHead}) and verified it at governance-engine@${engineHead} on ${now}. Live reading at confirmation time: structural healthcheck OK (${sourceFiles} source files); ${simPass} of ${simPass} governance simulation checks passing (npm run sim). Declared lifecycle: phase ${lifecycle.phase}, condition ${lifecycle.condition}.`,
   created_at: createdAt,
   updated_at: now,
   source: "governance-engine-atlas-confirm-import",
@@ -64,6 +71,8 @@ const claim = {
     governance_engine_head: engineHead,
     governance_engine_healthcheck: "structural-ok",
     governance_engine_source_file_count: sourceFiles,
+    governance_engine_sim_pass_count: simPass,
+    governance_engine_sim_fail_count: simFail,
     governance_engine_lifecycle_phase: lifecycle.phase,
     governance_engine_lifecycle_condition: lifecycle.condition,
     confirmed_at: now

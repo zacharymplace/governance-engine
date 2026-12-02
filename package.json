@@ -9,6 +9,8 @@
   "scripts": {
     "healthcheck": "bash scripts/healthcheck.sh",
     "bootstrap": "bash scripts/bootstrap.sh",
+    "sim": "node src/sim/runGovernanceSim.ts && node src/sim/runPortfolioPressureSim.ts && node src/sim/runIntegratedGovernanceSim.ts",
+    "test": "npm run sim",
     "atlas:import": "node scripts/atlas-import.mjs",
     "atlas:confirm-import": "node scripts/atlas-confirm-import.mjs",
     "atlas:confirm-import:sync": "node scripts/atlas-confirm-import.mjs --sync"

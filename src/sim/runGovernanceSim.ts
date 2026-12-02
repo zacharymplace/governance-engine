@@ -1,5 +1,5 @@
-import { evaluateGovernance } from "../governance/evaluateGovernance.js";
-import { governanceScenarios } from "./governanceScenarios.js";
+import { evaluateGovernance } from "../evaluateGovernance.ts";
+import { governanceScenarios } from "./governanceScenarios.ts";
 
 let failed = false;
 

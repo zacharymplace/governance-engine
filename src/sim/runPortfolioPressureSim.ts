@@ -1,5 +1,5 @@
-import { evaluatePortfolioPressure } from "../governance/evaluatePortfolioPressure.js";
-import { portfolioPressureScenarios } from "./portfolioPressureScenarios.js";
+import { evaluatePortfolioPressure } from "../evaluatePortfolioPressure.ts";
+import { portfolioPressureScenarios } from "./portfolioPressureScenarios.ts";
 
 let failed = false;
 
