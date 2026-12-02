@@ -8,6 +8,9 @@
   },
   "scripts": {
     "healthcheck": "bash scripts/healthcheck.sh",
-    "bootstrap": "bash scripts/bootstrap.sh"
+    "bootstrap": "bash scripts/bootstrap.sh",
+    "atlas:import": "node scripts/atlas-import.mjs",
+    "atlas:confirm-import": "node scripts/atlas-confirm-import.mjs",
+    "atlas:confirm-import:sync": "node scripts/atlas-confirm-import.mjs --sync"
   }
 }
